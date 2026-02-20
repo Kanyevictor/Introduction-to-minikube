@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: weather-configmap
+data:
+  config.json: |
+    {
+      "default_city": "London",
+      "units": "metric",
+      "refresh_interval": 10
+    }

@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: weather-deployment
+  labels:
+    app.kubernetes.io/name: weather
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: weather
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: weather
+    spec:
+      serviceAccountName: weather-sa
+      initContainers:
+        - name: init-test
+          image: busybox
+          command:
+            - sh
+            - -c
+            - |
+              echo "Initializing configuration..."
+              sleep 5
+      containers:
+        - name: weather
+          image: kanyevictor/app:v2
+          ports:
+            - containerPort: 5000
+          volumeMounts:
+            - name: config-volume
+              mountPath: /app/config
+              readOnly: true
+          env:
+            # Non-sensitive config from ConfigMap
+            - name: DEFAULT_CITY
+              valueFrom:
+                configMapKeyRef:
+                  name: weather-config
+                  key: DEFAULT_CITY
+            - name: UNITS
+              valueFrom:
+                configMapKeyRef:
+                  name: weather-config
+                  key: UNITS
+            - name: REFRESH_INTERVAL
+              valueFrom:
+                configMapKeyRef:
+                  name: weather-config
+                  key: REFRESH_INTERVAL
+            # Sensitive API key from Secret
+            - name: WEATHER_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: weather-app-secret
+                  key: API_KEY
+          resources:
+            limits:
+              memory: "128Mi"
+              cpu: "500m"
+            requests:
+              memory: "64Mi"
+              cpu: "250m"
+      volumes:
+        - name: config-volume
+          configMap:
+            name: weather-configmap
+            items:
+              - key: config.json
+                path: config.json

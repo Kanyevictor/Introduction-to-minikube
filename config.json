@@ -1,0 +1,5 @@
+{
+  "default_city": "London",
+  "units": "metric",
+  "refresh_interval": 10
+}

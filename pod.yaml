@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: weather
+  labels:
+    app.kubernetes.io/name: weather
+spec:
+  containers:
+  - name: weather
+    image: kanyevictor/app 
+    resources:
+      requests:
+        memory: "128Mi"
+        cpu: "500m"
+      limits:
+        memory: "128Mi"
+        cpu: "500m"
+    ports:
+      - containerPort: 5000
+  

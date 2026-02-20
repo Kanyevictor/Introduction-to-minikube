@@ -1,0 +1,40 @@
+# Kubernetes / k8s files
+*.kubeconfig
+.kube/
+
+# Kubernetes generated YAML (optional)
+*.yaml.bak
+*.yml.bak
+
+# Helm chart / release artifacts
+charts/
+*.tgz
+release/
+
+# Docker
+Dockerfile
+docker-compose.yml
+*.dockerignore
+*.img
+*.tar
+
+# Node / Python / IDE files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+node_modules/
+
+# VSCode / JetBrains IDE
+.vscode/
+.idea/
+
+# Logs and temp files
+*.log
+tmp/
+*.swp
+.DS_Store
+*.secret.yaml
+*secrets.yaml

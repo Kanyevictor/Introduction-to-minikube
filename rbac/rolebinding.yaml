@@ -1,0 +1,12 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: weather-app-rolebinding
+subjects:
+  - kind: ServiceAccount
+    name: weather-sa
+    namespace: dev
+roleRef:
+  kind: ClusterRole
+  name: weather-role
+  apiGroup: rbac.authorization.k8s.io

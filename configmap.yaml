@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: weather-config
+data:
+  DEFAULT_CITY: "Abuja"
+  UNITS: "metric"
+  REFRESH_INTERVAL: "10"
